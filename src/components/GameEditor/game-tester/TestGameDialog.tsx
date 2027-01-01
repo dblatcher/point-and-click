@@ -2,22 +2,22 @@ import { useAssets } from "@/context/asset-context";
 import { useGameDesign } from "@/context/game-design-context";
 import { cloneData } from "@/lib/clone";
 import { logService } from "@/lib/event-emitting/log-service";
+import { gameEditorStateReducer } from "@/lib/game-design-logic/reducer";
 import { CELL_SIZE } from "@/lib/types-and-constants";
 import { editorTheme } from "@/theme";
 import { Box, Button, ButtonGroup, Dialog, DialogActions, DialogContent, DialogContentText, IconButton, Slider, ThemeProvider, Typography } from "@mui/material";
-import { GameRunner, TemplateLayout } from "point-click-components";
+import { DefaultLayout, GameRunner } from "point-click-components";
 import { GameDesign } from "point-click-lib";
 import { useReducer, useState } from "react";
-import { DebugLog } from "./DebugLog";
 import { BooleanInput } from "../../SchemaForm/BooleanInput";
-import { ChangeGameStateDialog } from "./ChangeGameStateDialog";
 import { PlayCircleFilledOutlinedIcon } from "../material-icons";
-import { gameEditorStateReducer } from "@/lib/game-design-logic/reducer";
+import { ChangeGameStateDialog } from "./ChangeGameStateDialog";
+import { DebugLog } from "./DebugLog";
 
 
-export const TemplateLayoutWithDebugLog = () => <>
+export const LayoutWithDebugLog = () => <>
     <DebugLog />
-    <TemplateLayout />
+    <DefaultLayout />
 </>
 
 
@@ -110,7 +110,7 @@ export const TestGameDialog = () => {
                                 gameDesign={{ ...modifiedGameDesign }}
                                 getImageAsset={id => imageService.get(id)}
                                 getSoundAsset={id => soundService.get(id)}
-                                Layout={showDebugLog ? TemplateLayoutWithDebugLog : TemplateLayout}
+                                Layout={showDebugLog ? LayoutWithDebugLog : DefaultLayout}
                                 options={{
                                     eventReporter: logService.reporter,
                                     debugLogger: logService.logToDebug,

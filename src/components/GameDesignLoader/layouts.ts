@@ -1,4 +1,4 @@
-import { DefaultLayout } from "point-click-components";
+import { DefaultLayout, GridLayout } from "point-click-components";
 import { FunctionComponent } from "react";
 import { FullScreenLayout } from "../layouts/full-screen-ui/FullScreenLayout";
 import { MaterialLayout } from "../layouts/game-mui-ux/Layout";
@@ -19,7 +19,7 @@ export type LayoutOption = "fullScreen" | "material" | "textBased" | "default"
 export const layouts: Record<LayoutOption, GameDesignPlayerOptions> = {
     default: {
         title: 'default layout',
-        GameLayoutComponent: DefaultLayout,
+        GameLayoutComponent: GridLayout,
         initialRoomSize: {
             roomHeight: 600,
             roomWidth: 600,

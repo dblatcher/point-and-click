@@ -19,7 +19,7 @@
     "jszip": "^3.10.1",
     "micromark": "^3.1.0",
     "next": "^15.5.29",
-    "point-click-components": "^0.4.0",
+    "point-click-components": "^0.5.4",
     "point-click-lib": "^0.1.1",
     "raw-loader": "^4.0.2",
     "react": "^19.3.1",
